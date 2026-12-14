@@ -18,7 +18,6 @@ func trace(name string) func() {
 }
 
 func fib(n int) int {
-	// trace runs immediately, but its returned function runs on exit.
 	defer trace(fmt.Sprintf("fib(%d)", n))()
 
 	if n <= 1 {
